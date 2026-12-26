@@ -1,1 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PetStore</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "PetStore",
+    "name": "PetStore"
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --surface: #171a21;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #22c55e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      background: var(--surface);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; font-weight: 700; }
+    .brand img { height: 36px; width: auto; display: block; }
+    nav { display: flex; gap: 18px; }
+    nav a { color: var(--text); text-decoration: none; }
+    #m {
+      display: none;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid #374151;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .hero { position: relative; min-height: 60vh; display: grid; place-items: center; overflow: hidden; }
+    .hero video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.45;
+    }
+    .hero-content { position: relative; z-index: 1; text-align: center; padding: 24px; }
+    .btn {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 12px 20px;
+      background: var(--accent);
+      color: #052e16;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 8px;
+    }
+    .section { max-width: 960px; margin: 0 auto; padding: 40px 20px; }
+    .section ul { padding-left: 20px; }
+    footer { text-align: center; padding: 24px; color: var(--muted); background: var(--surface); }
 
+    @media (max-width: 768px) {
+      #m { display: inline-block; }
+      nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        background: var(--surface);
+        padding: 16px 20px;
+        gap: 12px;
+      }
+      nav.on { display: flex; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#topo">
+      <img src="assets/logo.png" alt="Logo da loja" />
+      <span>PetStore</span>
+    </a>
+    <button id="m" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu">
+      <a href="#servicos">Serviços</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <main id="topo">
+    <section class="hero">
+      <video src="assets/hero.mp4" autoplay muted loop playsinline></video>
+      <div class="hero-content">
+        <h1>Cuidado completo para o seu pet</h1>
+        <p>Atendimento rápido e agendamento direto.</p>
+        <a class="btn" href="https://wa.me/5500000000000" target="_blank" rel="noopener noreferrer">
+          Chamar no WhatsApp
+        </a>
+      </div>
+    </section>
+
+    <section id="servicos" class="section">
+      <h2>Serviços</h2>
+      <ul>
+        <li>Banho e tosa</li>
+        <li>Rações e acessórios</li>
+        <li>Entrega local</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer id="contato">
+    <p>
+      <a href="https://wa.me/5500000000000" target="_blank" rel="noopener noreferrer" style="color: inherit;">
+        WhatsApp
+      </a>
+    </p>
+  </footer>
+
+  <script>
+    const btn = document.getElementById("m");
+    const nav = document.getElementById("menu");
+    if (btn && nav) {
+      btn.addEventListener("click", () => {
+        const isOpen = nav.classList.toggle("on");
+        btn.setAttribute("aria-expanded", String(isOpen));
+      });
+    }
+  </script>
+</body>
+</html>
