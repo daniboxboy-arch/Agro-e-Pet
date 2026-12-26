@@ -3,145 +3,219 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PetStore</title>
+  <meta name="description" content="Agro & Pet em Vila Itaqui, Campo Largo - PR. Rações, medicamentos veterinários, banho e tosa, acessórios e atendimento rápido pelo WhatsApp." />
+  <title>Agro &amp; Pet — Campo Largo, PR</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "PetStore",
-    "name": "PetStore"
+    "name": "Agro & Pet",
+    "telephone": "+55-41-98472-8795",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Av. Fritz Ervin Schmidt, 1780",
+      "addressLocality": "Campo Largo",
+      "addressRegion": "PR",
+      "addressCountry": "BR"
+    },
+    "openingHours": "Mo-Sa 08:00-18:00",
+    "sameAs": [
+      "https://www.instagram.com/agroepet.campolargo/"
+    ]
   }
   </script>
+
   <style>
     :root {
-      --bg: #0f1115;
-      --surface: #171a21;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --accent: #22c55e;
+      --amarelo: #ffe500;
+      --azul: #14316b;
+      --verde: #17803a;
+      --preto: #141414;
+      --branco: #ffffff;
+      --cinza: #f6f7f9;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
     body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      font-family: "Nunito", sans-serif;
+      color: var(--preto);
+      background: var(--branco);
       line-height: 1.5;
     }
+
+    h1, h2, h3, .logo-text {
+      font-family: "Baloo 2", cursive;
+      line-height: 1.15;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header */
     header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--amarelo);
+      border-bottom: 3px solid var(--preto);
+    }
+
+    .nav-wrap {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 20px;
-      background: var(--surface);
-      position: sticky;
-      top: 0;
-      z-index: 20;
+      padding: 12px 0;
+      gap: 16px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; font-weight: 700; }
-    .brand img { height: 36px; width: auto; display: block; }
-    nav { display: flex; gap: 18px; }
-    nav a { color: var(--text); text-decoration: none; }
-    #m {
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--azul);
+      font-weight: 800;
+      font-size: 1.35rem;
+    }
+
+    .brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--preto);
+      background: var(--branco);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--preto);
+      font-weight: 700;
+    }
+
+    .menu-btn {
       display: none;
-      background: transparent;
-      color: var(--text);
-      border: 1px solid #374151;
+      background: var(--branco);
+      border: 2px solid var(--preto);
+      border-radius: 8px;
       padding: 6px 12px;
-      border-radius: 6px;
+      font-weight: 800;
       cursor: pointer;
     }
-    .hero { position: relative; min-height: 60vh; display: grid; place-items: center; overflow: hidden; }
-    .hero video {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0.45;
+
+    /* Hero */
+    .hero {
+      background: var(--azul);
+      color: var(--branco);
+      padding: 48px 0;
     }
-    .hero-content { position: relative; z-index: 1; text-align: center; padding: 24px; }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero h1 { font-size: clamp(2rem, 4vw, 3.1rem); color: var(--amarelo); margin-bottom: 12px; }
+    .hero p { font-size: 1.05rem; margin-bottom: 20px; }
+
     .btn {
       display: inline-block;
-      margin-top: 16px;
-      padding: 12px 20px;
-      background: var(--accent);
-      color: #052e16;
-      font-weight: 700;
       text-decoration: none;
+      font-weight: 800;
+      border-radius: 10px;
+      padding: 12px 20px;
+      border: 2px solid var(--preto);
+      cursor: pointer;
+    }
+
+    .btn-verde { background: var(--verde); color: var(--branco); }
+    .btn-amarelo { background: var(--amarelo); color: var(--preto); }
+
+    .hero-media video {
+      width: 100%;
+      border-radius: 16px;
+      border: 3px solid var(--amarelo);
+      background: #000;
+      display: block;
+    }
+
+    /* Seções */
+    section { padding: 56px 0; }
+
+    .gr {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .card {
+      background: var(--cinza);
+      border: 2px solid var(--preto);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .green {
+      background: var(--verde);
+      color: var(--branco);
+    }
+
+    .of {
+      background: var(--amarelo);
+      border-top: 3px solid var(--preto);
+      border-bottom: 3px solid var(--preto);
+    }
+
+    .club {
+      background: var(--cinza);
+      border: 2px solid var(--azul);
+      border-radius: 16px;
+      padding: 28px;
+    }
+
+    blockquote {
+      margin-top: 16px;
+      padding: 16px 20px;
+      border-left: 5px solid var(--azul);
+      background: var(--cinza);
       border-radius: 8px;
+      font-style: italic;
     }
-    .section { max-width: 960px; margin: 0 auto; padding: 40px 20px; }
-    .section ul { padding-left: 20px; }
-    footer { text-align: center; padding: 24px; color: var(--muted); background: var(--surface); }
 
-    @media (max-width: 768px) {
-      #m { display: inline-block; }
-      nav {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        flex-direction: column;
-        background: var(--surface);
-        padding: 16px 20px;
-        gap: 12px;
-      }
-      nav.on { display: flex; }
+    iframe {
+      width: 100%;
+      min-height: 280px;
+      border: 2px solid var(--preto);
+      border-radius: 14px;
+      margin-top: 16px;
     }
-  </style>
-</head>
-<body>
-  <header>
-    <a class="brand" href="#topo">
-      <img src="assets/logo.png" alt="Logo da loja" />
-      <span>PetStore</span>
-    </a>
-    <button id="m" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
-    <nav id="menu">
-      <a href="#servicos">Serviços</a>
-      <a href="#contato">Contato</a>
-    </nav>
-  </header>
 
-  <main id="topo">
-    <section class="hero">
-      <video src="assets/hero.mp4" autoplay muted loop playsinline></video>
-      <div class="hero-content">
-        <h1>Cuidado completo para o seu pet</h1>
-        <p>Atendimento rápido e agendamento direto.</p>
-        <a class="btn" href="https://wa.me/5500000000000" target="_blank" rel="noopener noreferrer">
-          Chamar no WhatsApp
-        </a>
-      </div>
-    </section>
-
-    <section id="servicos" class="section">
-      <h2>Serviços</h2>
-      <ul>
-        <li>Banho e tosa</li>
-        <li>Rações e acessórios</li>
-        <li>Entrega local</li>
-      </ul>
-    </section>
-  </main>
-
-  <footer id="contato">
-    <p>
-      <a href="https://wa.me/5500000000000" target="_blank" rel="noopener noreferrer" style="color: inherit;">
-        WhatsApp
-      </a>
-    </p>
-  </footer>
-
-  <script>
-    const btn = document.getElementById("m");
-    const nav = document.getElementById("menu");
-    if (btn && nav) {
-      btn.addEventListener("click", () => {
-        const isOpen = nav.classList.toggle("on");
-        btn.setAttribute("aria-expanded", String(isOpen));
-      });
+    footer {
+      background: var(--preto);
+      color: var(--branco);
+      padding: 32px 0;
+      text-align: center;
     }
-  </script>
-</body>
-</html>
+
+    .wa-float {
+      position: fixed;
+      right: 1
